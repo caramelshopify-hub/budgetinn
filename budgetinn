@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Budget Inn | Bartlesville, OK</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+  body {
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    color:#222;
+    line-height:1.6;
+    overflow-x:hidden;
+    background:#f9f9f9;
+  }
+
+  /* Header */
+  header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px;
+    background:#0f4c81;
+    color:#fff;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    animation:slideDown 0.8s ease-out;
+  }
+  .logo {font-size:28px;font-weight:bold;}
+  .nav-menu ul {
+    display:flex;
+    gap:30px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .nav-menu ul li a {
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-menu ul li a::after {
+    content:"";
+    position:absolute;
+    left:0; bottom:-4px;
+    width:0; height:2px;
+    background:#fff;
+    transition:width 0.3s;
+  }
+  .nav-menu ul li a:hover::after {width:100%;}
+  .header-icons {
+    display:flex;
+    gap:15px;
+    align-items:center;
+  }
+  .header-icons a {
+    color:#fff;
+    font-size:18px;
+    text-decoration:none;
+    transition:transform 0.2s;
+  }
+  .header-icons a:hover {transform:scale(1.2);}
+
+  /* Hero */
+  .hero {
+    padding:100px 20px;
+    text-align:center;
+    background: url('https://images.unsplash.com/photo-1576675782624-1d7e7f4f7989?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMTc3M3wwfDF8c2VhcmNofDF8fGhvdGVsfGVufDB8fHx8MTY5NzQ0NTI0Mw&ixlib=rb-4.0.3&q=80&w=1080') center/cover no-repeat;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    animation:fadeUp 1s ease-out forwards;
+    opacity:0; transform:translateY(30px);
+    border-bottom-left-radius:60px; border-bottom-right-radius:60px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.05);
+  }
+  .hero::after {
+    content:"";position:absolute;top:0;left:0;width:100%;height:100%;
+    background:rgba(0,0,0,0.35);
+    border-bottom-left-radius:60px; border-bottom-right-radius:60px;
+  }
+  .hero h2, .hero p, .hero .btn {position:relative; z-index:1;}
+  .hero h2 {font-size:42px;margin-bottom:15px;}
+  .hero p {font-size:20px;max-width:700px;margin:0 auto 30px;}
+  .btn {
+    display:inline-block;
+    background:linear-gradient(135deg,#0f4c81,#1976d2);
+    color:#fff;
+    padding:16px 32px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:all 0.4s ease, box-shadow 0.4s ease;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  }
+  .btn:hover {
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    background:linear-gradient(135deg,#1976d2,#0f4c81);
+  }
+
+  /* Sections */
+  section {
+    padding:80px 20px;
+    max-width:1100px;
+    margin:auto;
+    opacity:0;transform:translateY(30px);
+    animation:sectionReveal 1s ease forwards;
+    border-radius:20px;
+  }
+
+  section:nth-of-type(2){animation-delay:0.2s;background:#ffffff;box-shadow:0 10px 30px rgba(0,0,0,0.03);padding:60px;}
+  section:nth-of-type(3){animation-delay:0.4s;background:#f4f7fb; padding:60px;}
+  section:nth-of-type(4){animation-delay:0.6s;background:#ffffff;box-shadow:0 10px 30px rgba(0,0,0,0.03);padding:60px;}
+  section:nth-of-type(5){animation-delay:0.8s;background:#f4f7fb; padding:60px;}
+  section:nth-of-type(6){animation-delay:1s;background:#ffffff; padding:60px;}
+
+  /* Grid cards */
+  .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+  .grid div {
+    background:#f9f9f9;padding:30px;border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    transition:transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .grid div:hover {transform:translateY(-8px);box-shadow:0 25px 50px rgba(0,0,0,0.15);}
+  
+  .section-image {width:100%;border-radius:20px;margin-top:20px;}
+
+  /* Footer */
+  footer {
+    background:#111;color:#ccc;text-align:center;padding:40px 20px;
+    animation:fadeUp 1s ease-out;
+  }
+  footer p {margin:5px 0;}
+
+  /* Animations */
+  @keyframes fadeUp {from {opacity:0;transform:translateY(30px);} to {opacity:1;transform:translateY(0);}}
+  @keyframes slideDown {from {opacity:0;transform:translateY(-40px);} to {opacity:1;transform:translateY(0);}}
+  @keyframes sectionReveal {to {opacity:1;transform:translateY(0);}}
+
+  /* Responsive */
+  @media(max-width:900px){
+    .nav-menu ul{gap:15px;flex-wrap:wrap;justify-content:center;}
+    .hero h2{font-size:32px;}
+    .hero p{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Budget Inn</div>
+  <nav class="nav-menu">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#rooms">Rooms</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="header-icons">
+    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" title="X"><i class="fab fa-x-twitter"></i></a>
+    <a href="#" title="Login / Sign Up"><i class="fas fa-user"></i></a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <h2>Comfortable & Affordable Stays in Bartlesville</h2>
+  <p>Budget Inn offers clean, convenient, and affordable accommodation for travelers looking for value without compromise.</p>
+  <a href="#contact" class="btn">Book Your Stay</a>
+</section>
+
+<section id="about">
+  <h2>About Budget Inn</h2>
+  <p>At Budget Inn, we pride ourselves on offering clean, comfortable, and affordable accommodations for travelers visiting Bartlesville. Our friendly staff, convenient location, and well-maintained rooms ensure that every guest feels right at home.</p>
+  <p>Whether you’re on a road trip, business travel, or a short stay, we are dedicated to providing value without compromise and making your stay a pleasant one.</p>
+  <img src="https://images.unsplash.com/photo-1582719478177-6fbcf5f5e12b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="About Us" class="section-image">
+</section>
+
+<section id="rooms">
+  <h2>Rooms & Amenities</h2>
+  <div class="grid">
+    <div>
+      <h3>Comfortable Rooms</h3>
+      <p>Spacious rooms designed for comfort, featuring clean bedding, air conditioning, and free Wi‑Fi.</p>
+      <img src="https://images.unsplash.com/photo-1560185127-6e9b987de12d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Room" class="section-image">
+    </div>
+    <div>
+      <h3>Free Parking</h3>
+      <p>Plenty of on‑site parking available for guests, including trucks and long‑stay vehicles.</p>
+      <img src="https://images.unsplash.com/photo-1600566759216-7168d24495d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Parking" class="section-image">
+    </div>
+    <div>
+      <h3>24‑Hour Front Desk</h3>
+      <p>Friendly staff available around the clock to assist with check‑in and guest needs.</p>
+      <img src="https://images.unsplash.com/photo-1590487984007-8b3c9a028b4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Front Desk" class="section-image">
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <h2>Convenient Location</h2>
+  <p>Located at <strong>1410 SW Frank Phillips Blvd, Bartlesville, OK 74003</strong>, Budget Inn offers easy access to local attractions, dining, and major roads.</p>
+  <p>Perfect for business travelers, road trips, and short stays.</p>
+  <img src="https://images.unsplash.com/photo-1597262975002-c5c3b14bbd62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080" alt="Location" class="section-image">
+</section>
+
+<section id="contact">
+  <h2>Contact & Bookings</h2>
+  <p><strong>Phone:</strong> (918) 336‑5599</p>
+  <p>For reservations and inquiries, call us directly or send us a message.</p>
+  <a href="tel:19183365599" class="btn">Call Now</a>
+</section>
+
+<footer>
+  <p>© 2026 Budget Inn · Bartlesville, OK</p>
+  <p>Affordable Comfort · Convenient Location</p>
+</footer>
+
+</body>
+</html>
